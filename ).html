@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="ru" data-color-scheme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Школьное расписание</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app">
+        <header class="header">
+            <h1 id="pageTitle">Расписание занятий</h1>
+        </header>
+
+        <main class="main">
+            <!-- Страница расписания -->
+            <div id="scheduleView" class="view active">
+                <div class="day-selector">
+                    <button class="day-btn active" data-day="monday">Пн</button>
+                    <button class="day-btn" data-day="tuesday">Вт</button>
+                    <button class="day-btn" data-day="wednesday">Ср</button>
+                    <button class="day-btn" data-day="thursday">Чт</button>
+                    <button class="day-btn" data-day="friday">Пт</button>
+                </div>
+                
+                <div class="schedule-container">
+                    <div id="scheduleList" class="schedule-list">
+                        <!-- Уроки будут добавлены через JS -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Панель администратора -->
+            <div id="adminView" class="view">
+                <div class="admin-panel">
+                    <div class="admin-header">
+                        <button id="adminToggle" class="btn btn--secondary">Войти как администратор</button>
+                    </div>
+
+                    <div id="adminControls" class="admin-controls hidden">
+                        <div class="card">
+                            <div class="card__body">
+                                <h3>Добавить урок</h3>
+                                <form id="lessonForm" class="form">
+                                    <div class="form-group">
+                                        <label for="lessonDay" class="form-label">День недели</label>
+                                        <select id="lessonDay" class="form-control">
+                                            <option value="monday">Понедельник</option>
+                                            <option value="tuesday">Вторник</option>
+                                            <option value="wednesday">Среда</option>
+                                            <option value="thursday">Четверг</option>
+                                            <option value="friday">Пятница</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="lessonTime" class="form-label">Время</label>
+                                        <input type="time" id="lessonTime" class="form-control" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="lessonSubject" class="form-label">Предмет</label>
+                                        <input type="text" id="lessonSubject" class="form-control" placeholder="Название предмета" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="lessonRoom" class="form-label">Кабинет</label>
+                                        <input type="text" id="lessonRoom" class="form-control" placeholder="Номер кабинета" required>
+                                    </div>
+                                    <button type="submit" class="btn btn--primary btn--full-width">Добавить урок</button>
+                                </form>
+                            </div>
+                        </div>
+
+                        <div class="admin-schedule-list">
+                            <h3>Управление расписанием</h3>
+                            <div id="adminScheduleList" class="admin-lessons">
+                                <!-- Список уроков для администрирования -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Галерея фото -->
+            <div id="photosView" class="view">
+                <div class="photos-container">
+                    <div id="photoGrid" class="photo-grid">
+                        <!-- Фотографии будут добавлены через JS -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Информационная страница -->
+            <div id="infoView" class="view">
+                <div class="info-container">
+                    <div class="card">
+                        <div class="card__body">
+                            <h3>Информация о школе</h3>
+                            <div class="info-item">
+                                <strong>Школа:</strong>
+                                <span id="schoolName"></span>
+                            </div>
+                            <div class="info-item">
+                                <strong>Адрес:</strong>
+                                <span id="schoolAddress"></span>
+                            </div>
+                            <div class="info-item">
+                                <strong>Телефон:</strong>
+                                <span id="schoolPhone"></span>
+                            </div>
+                            <div class="info-item">
+                                <strong>Email:</strong>
+                                <span id="schoolEmail"></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card__body">
+                            <h3>Классный руководитель</h3>
+                            <div class="info-item">
+                                <strong>ФИО:</strong>
+                                <span id="teacherName"></span>
+                            </div>
+                            <div class="info-item">
+                                <strong>Телефон:</strong>
+                                <span id="teacherPhone"></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card__body">
+                            <h3>Объявления</h3>
+                            <div id="announcements" class="announcements">
+                                <!-- Объявления будут добавлены через JS -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Нижняя навигация -->
+        <nav class="bottom-nav">
+            <button class="nav-btn active" data-view="schedule">
+                <span class="nav-icon">📅</span>
+                <span class="nav-label">Расписание</span>
+            </button>
+            <button class="nav-btn" data-view="admin">
+                <span class="nav-icon">⚙️</span>
+                <span class="nav-label">Админ</span>
+            </button>
+            <button class="nav-btn" data-view="photos">
+                <span class="nav-icon">📸</span>
+                <span class="nav-label">Фото</span>
+            </button>
+            <button class="nav-btn" data-view="info">
+                <span class="nav-icon">ℹ️</span>
+                <span class="nav-label">Инфо</span>
+            </button>
+        </nav>
+
+        <!-- Модальное окно для просмотра фото -->
+        <div id="photoModal" class="modal hidden">
+            <div class="modal-backdrop"></div>
+            <div class="modal-content">
+                <button class="modal-close">&times;</button>
+                <img id="modalImage" src="" alt="">
+                <p id="modalTitle" class="modal-title"></p>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
